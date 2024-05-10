@@ -3,12 +3,1099 @@
     <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
 
     <!-- Import humanoid_double_arm urdf file -->
-    <xacro:include filename="$(find humanoid_double_arm)/urdf/humanoid_double_arm.urdf" />
+    <!-- <xacro:include filename="$(find moveit_humanoid_double_arm)/urdf/humanoid_double_arm.urdf" /> -->
+
+    <!-- Include Gazebo Parameters -->
+    <xacro:include filename="$(find robotic_arm_v3)/config/robotic_arm_gazebo.xacro" />
 
     <!-- Import control_xacro -->
     <xacro:include filename="humanoid_double_arm.ros2_control.xacro" />
 
-
     <xacro:humanoid_double_arm_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+
+  <link
+    name="pole_base">
+    <inertial>
+      <origin
+        xyz="-0.000126864078965731 -0.00101416462944371 0.478813565581868"
+        rpy="0 0 0" />
+      <mass
+        value="20.7712270422607" />
+      <inertia
+        ixx="1.96796450509001"
+        ixy="-2.10276368968356E-06"
+        ixz="5.39703933137682E-07"
+        iyy="1.96782456928911"
+        iyz="-1.6139160411079E-05"
+        izz="0.109605454938787" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/pole_base.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/pole_base.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="body_frp">
+    <inertial>
+      <origin
+        xyz="0.00560150201148302 0.000107240044667971 0.514186442703882"
+        rpy="0 0 0" />
+      <mass
+        value="14.346545223309" />
+      <inertia
+        ixx="0.369340571797661"
+        ixy="1.04471174031091E-05"
+        ixz="-0.000501890766932064"
+        iyy="0.294576630721464"
+        iyz="-0.000733488980464202"
+        izz="0.127352192925684" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/body_frp.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/body_frp.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="frp_body"
+    type="revolute">
+    <origin
+      xyz="0 0 1.1375"
+      rpy="0 0 0" />
+    <parent
+      link="pole_base" />
+    <child
+      link="body_frp" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="face_frp">
+    <inertial>
+      <origin
+        xyz="-0.0080316 -0.00020157 0.13927"
+        rpy="0 0 0" />
+      <mass
+        value="4.2332" />
+      <inertia
+        ixx="0.019884"
+        ixy="-3.5458E-05"
+        ixz="0.00096229"
+        iyy="0.019228"
+        iyz="-3.8546E-05"
+        izz="0.016394" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/face_frp.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.192156862745098 0.203921568627451 0.203921568627451 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/face_frp.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="face"
+    type="revolute">
+    <origin
+      xyz="0.00358261352531072 -1.16845595280338E-05 0.749999963375301"
+      rpy="0 0 0" />
+    <parent
+      link="body_frp" />
+    <child
+      link="face_frp" />
+    <axis
+      xyz="0 0.00313443726352209 -0.999995087639455" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lj1_link">
+    <inertial>
+      <origin
+        xyz="-0.0181391830607022 0.0983189430806826 0.0872527566524606"
+        rpy="0 0 0" />
+      <mass
+        value="2.86873897682235" />
+      <inertia
+        ixx="0.0070964160398336"
+        ixy="4.24416460439896E-05"
+        ixz="-4.0707562933615E-05"
+        iyy="0.00754511287314869"
+        iyz="0.000463182261920871"
+        izz="0.00738338675199605" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lj1"
+    type="revolute">
+    <origin
+      xyz="0 0.273858504039759 0.787039858124411"
+      rpy="0 0 0" />
+    <parent
+      link="body_frp" />
+    <child
+      link="lj1_link" />
+    <axis
+      xyz="0 -0.764021289333616 -0.645191033295566" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lj2_link">
+    <inertial>
+      <origin
+        xyz="0.0529440948895355 0.00891524483212125 -0.0981787703573901"
+        rpy="0 0 0" />
+      <mass
+        value="1.4516340365972" />
+      <inertia
+        ixx="0.0026116044224366"
+        ixy="8.11652755487424E-06"
+        ixz="0.000200769045644801"
+        iyy="0.00387792818509868"
+        iyz="-0.000100520195081495"
+        izz="0.00479726347213631" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lj2"
+    type="revolute">
+    <origin
+      xyz="0.0715743845686111 0.122758602936455 0.0907635278863492"
+      rpy="1.5707963267949 0 1.5707963267949" />
+    <parent
+      link="lj1_link" />
+    <child
+      link="lj2_link" />
+    <axis
+      xyz="-0.0880271216185289 0.104239816557598 -0.990648921921179" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lj3_link">
+    <inertial>
+      <origin
+        xyz="0.157085697788765 -0.00214041470434956 -0.00972384671709133"
+        rpy="0 0 0" />
+      <mass
+        value="5.43118563323535" />
+      <inertia
+        ixx="0.0200532641742316"
+        ixy="-7.54287512960645E-05"
+        ixz="-0.000440267054310805"
+        iyy="0.0149762444466269"
+        iyz="7.58628264077488E-06"
+        izz="0.0150688942743975" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj3_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj3_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lj3"
+    type="revolute">
+    <origin
+      xyz="0.121846088782541 0.00666955704334016 -0.09174223677772"
+      rpy="0 0 0" />
+    <parent
+      link="lj2_link" />
+    <child
+      link="lj3_link" />
+    <axis
+      xyz="-0.99585650893378 0.0135801576348467 0.0899188130083867" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lj4_link">
+    <inertial>
+      <origin
+        xyz="-0.0750163106808387 0.0367135577674522 0.00119962635506288"
+        rpy="0 0 0" />
+      <mass
+        value="1.23474805802812" />
+      <inertia
+        ixx="0.00306098191775642"
+        ixy="0.000138883421798255"
+        ixz="-1.58100496998887E-05"
+        iyy="0.00170847111306634"
+        iyz="-2.29473857546025E-06"
+        izz="0.0020624469447421" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj4_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj4_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lj4"
+    type="revolute">
+    <origin
+      xyz="0.289371909575392 -0.00508118788011003 0.0521793252008459"
+      rpy="-1.5707963267949 -1.5707963267949 0" />
+    <parent
+      link="lj3_link" />
+    <child
+      link="lj4_link" />
+    <axis
+      xyz="0.995843649094593 -0.0897025188105401 0.0157760792660566" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lj5_link">
+    <inertial>
+      <origin
+        xyz="-0.00687188247319305 0.0561617200776461 0.000274134359353306"
+        rpy="0 0 0" />
+      <mass
+        value="6.53863522618669" />
+      <inertia
+        ixx="0.0133321358064664"
+        ixy="0.000262541469904191"
+        ixz="-0.00032170261913597"
+        iyy="0.0108085786361712"
+        iyz="-3.16002433499126E-05"
+        izz="0.0100596494670458" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj5_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj5_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lj5"
+    type="revolute">
+    <origin
+      xyz="-0.0867821123492526 0.144296103194735 0.00141406953425682"
+      rpy="0 0 0" />
+    <parent
+      link="lj4_link" />
+    <child
+      link="lj5_link" />
+    <axis
+      xyz="-0.0896871560184853 0.995968569521328 0.0016800508787112" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lj6_link">
+    <inertial>
+      <origin
+        xyz="-0.0917497743016032 -0.00827481070476965 0.00884066471176514"
+        rpy="0 0 0" />
+      <mass
+        value="2.42234408670972" />
+      <inertia
+        ixx="0.00219622318844838"
+        ixy="2.05761995721351E-06"
+        ixz="6.82039793232869E-05"
+        iyy="0.00218540234220611"
+        iyz="1.40759787664159E-05"
+        izz="0.00289000326632617" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj6_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj6_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lj6"
+    type="revolute">
+    <origin
+      xyz="0.0739906939355285 0.217527627494732 -0.00872894777689459"
+      rpy="0 0 0" />
+    <parent
+      link="lj5_link" />
+    <child
+      link="lj6_link" />
+    <axis
+      xyz="-0.991260445500669 -0.089426783402435 0.0969823674495015" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lj7_link">
+    <inertial>
+      <origin
+        xyz="0.00658989547314634 0.0531259902533472 0.049381345143872"
+        rpy="0 0 0" />
+      <mass
+        value="0.617000601608989" />
+      <inertia
+        ixx="0.0022400527474519"
+        ixy="-2.23464268391467E-05"
+        ixz="-0.000115298253545671"
+        iyy="0.00184771055439121"
+        iyz="-8.45831378605179E-05"
+        izz="0.00107525983553815" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj7_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj7_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lj7"
+    type="revolute">
+    <origin
+      xyz="-0.0971379928902724 -0.0092941898264296 -0.0424840073130603"
+      rpy="0 0 0" />
+    <parent
+      link="lj6_link" />
+    <child
+      link="lj7_link" />
+    <axis
+      xyz="-0.0956670812445607 -0.0188888689691329 -0.995234153450942" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="lj8_link">
+    <inertial>
+      <origin
+        xyz="0.00333214817242929 0.0372372140364718 -0.00136124449604447"
+        rpy="0 0 0" />
+      <mass
+        value="9.326884945344605" />
+      <inertia
+        ixx="0.000197672937874912"
+        ixy="-3.06425223711245E-06"
+        ixz="-7.95213623300837E-06"
+        iyy="0.000180094418019103"
+        iyz="6.91679841185644E-06"
+        izz="0.000172540577155869" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj8_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/lj8_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lj8"
+    type="revolute">
+    <origin
+      xyz="0.00797302603393873 0.0884314660659278 0.0508090214951338"
+      rpy="0 0 0" />
+    <parent
+      link="lj7_link" />
+    <child
+      link="lj8_link" />
+    <axis
+      xyz="0.0331733797483389 0.999204068692156 -0.0221530130030556" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rj1_link">
+    <inertial>
+      <origin
+        xyz="-0.0192423273370186 -0.103660860882469 0.0920208152740098"
+        rpy="0 0 0" />
+      <mass
+        value="2.70436603163155" />
+      <inertia
+        ixx="0.00683348985869367"
+        ixy="-4.24147693624329E-05"
+        ixz="-4.06233907956265E-05"
+        iyy="0.00729014641420062"
+        iyz="-0.000469800707943542"
+        izz="0.0071261691522727" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rj1"
+    type="revolute">
+    <origin
+      xyz="0 -0.27386 0.78704"
+      rpy="0 0 0" />
+    <parent
+      link="body_frp" />
+    <child
+      link="rj1_link" />
+    <axis
+      xyz="0 0.76402 -0.64519" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rj2_Link">
+    <inertial>
+      <origin
+        xyz="-0.102389028302325 -0.0525699796201048 0.00935826403431195"
+        rpy="0 0 0" />
+      <mass
+        value="1.45163403659349" />
+      <inertia
+        ixx="0.00479726346678907"
+        ixy="-0.000200769045745833"
+        ixz="-0.000100520220462634"
+        iyy="0.00261160442265191"
+        iyz="-8.11653122927371E-06"
+        izz="0.00387792819022808" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj2_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj2_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rj2"
+    type="revolute">
+    <origin
+      xyz="0.075785 -0.12313 0.090321"
+      rpy="0 0 0" />
+    <parent
+      link="rj1_link" />
+    <child
+      link="rj2_Link" />
+    <axis
+      xyz="-0.99065 0.088027 0.10424" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rj3_Link">
+    <inertial>
+      <origin
+        xyz="-0.004066899371811 -0.0940018990495849 -0.00128665795110483"
+        rpy="0 0 0" />
+      <mass
+        value="5.48902649951162" />
+      <inertia
+        ixx="0.015122830607705"
+        ixy="0.000444262877981281"
+        ixz="7.00751140018254E-06"
+        iyy="0.0201596101496016"
+        iyz="7.61322261248716E-05"
+        izz="0.0150302459215384" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj3_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj3_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rj3"
+    type="revolute">
+    <origin
+      xyz="-0.1015 -0.18297 0.006274"
+      rpy="0 0 0" />
+    <parent
+      link="rj2_Link" />
+    <child
+      link="rj3_Link" />
+    <axis
+      xyz="0.089919 0.99586 0.01358" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rj4_Link">
+    <inertial>
+      <origin
+        xyz="-0.0770079979790282 -0.0365341527298328 0.00123117851358945"
+        rpy="0 0 0" />
+      <mass
+        value="1.23474805802812" />
+      <inertia
+        ixx="0.00306098191775643"
+        ixy="-0.000138883421798254"
+        ixz="-1.58100496998623E-05"
+        iyy="0.00170847111306634"
+        iyz="2.29473857541285E-06"
+        izz="0.00206244694474211" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj4_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj4_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rj4"
+    type="revolute">
+    <origin
+      xyz="0.059723 -0.22806 -0.0042742"
+      rpy="0 0 0" />
+    <parent
+      link="rj3_Link" />
+    <child
+      link="rj4_Link" />
+    <axis
+      xyz="-0.99584 0.089703 0.015776" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rj5_Link">
+    <inertial>
+      <origin
+        xyz="-0.00732085872361481 -0.0611415307391647 0.000276574085494641"
+        rpy="0 0 0" />
+      <mass
+        value="6.53864272640873" />
+      <inertia
+        ixx="0.0133316401459542"
+        ixy="-0.000262632758526153"
+        ixz="-0.000324229838489187"
+        iyy="0.010808594553032"
+        iyz="3.04739546270162E-05"
+        izz="0.0100601295237501" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj5_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj5_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rj5"
+    type="revolute">
+    <origin
+      xyz="-0.088325 -0.13914 0.0014372"
+      rpy="0 0 0" />
+    <parent
+      link="rj4_Link" />
+    <child
+      link="rj5_Link" />
+    <axis
+      xyz="-0.089687 -0.99597 0.0016801" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rj6_Link">
+    <inertial>
+      <origin
+        xyz="-0.0792683536573094 0.00713297617387121 0.00953981947424465"
+        rpy="0 0 0" />
+      <mass
+        value="0.354070238638948" />
+      <inertia
+        ixx="0.000557950571355412"
+        ixy="-9.37892870891738E-07"
+        ixz="1.60954377801175E-05"
+        iyy="0.000549589855280506"
+        iyz="-3.24979630037938E-06"
+        izz="0.000723972751327082" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj6_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj6_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rj6"
+    type="revolute">
+    <origin
+      xyz="0.073542 -0.22251 -0.0087205"
+      rpy="0 0 0" />
+    <parent
+      link="rj5_Link" />
+    <child
+      link="rj6_Link" />
+    <axis
+      xyz="-0.99126 0.089427 0.096982" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rj7_Link">
+    <inertial>
+      <origin
+        xyz="0.000186496852159372 -0.0529553477065046 0.0500001117915878"
+        rpy="0 0 0" />
+      <mass
+        value="0.61700060160899" />
+      <inertia
+        ixx="0.00223895729205366"
+        ixy="-2.69478688202778E-05"
+        ixz="-0.000107315234630025"
+        iyy="0.00185033859471685"
+        iyz="8.91365771318794E-05"
+        izz="0.00107372725061075" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj7_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.917647058823529 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj7_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rj7"
+    type="revolute">
+    <origin
+      xyz="-0.081278 0.0078634 -0.044036"
+      rpy="0 0 0" />
+    <parent
+      link="rj6_Link" />
+    <child
+      link="rj7_Link" />
+    <axis
+      xyz="0.095667 -0.018889 0.99523" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="rj8_Link">
+    <inertial>
+      <origin
+        xyz="-0.00119093136641191 -0.0373887988249784 -0.000483051680481683"
+        rpy="0 0 0" />
+      <mass
+        value="9.326885844145393" />
+      <inertia
+        ixx="0.000200898835878345"
+        ixy="2.25079008609261E-06"
+        ixz="4.51988459629257E-07"
+        iyy="0.000178914216823613"
+        iyz="5.92177449027243E-06"
+        izz="0.000170495921902788" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj8_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://moveit_humanoid_double_arm/meshes/rj8_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rj8"
+    type="revolute">
+    <origin
+      xyz="-0.0027589 -0.088145 0.051846"
+      rpy="0 0 0" />
+    <parent
+      link="rj7_Link" />
+    <child
+      link="rj8_Link" />
+    <axis
+      xyz="-0.089477 -0.99594 -0.010301" />
+    <limit
+      lower="-3.1415"
+      upper="3.1415"
+      effort="0"
+      velocity="0" />
+  </joint>
 
 </robot>

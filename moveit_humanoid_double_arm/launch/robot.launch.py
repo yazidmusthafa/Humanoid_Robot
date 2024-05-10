@@ -68,6 +68,7 @@ def generate_launch_description():
         output="both",
         parameters=[
             moveit_config.robot_description,
+            {'use_sim_time': True}
         ],
     )
 
@@ -94,7 +95,6 @@ def generate_launch_description():
         "right_arm_controller",
         "head_controller",
         "body_controller",
-        # "robot_controller",
         "joint_state_broadcaster",
     ]:
         load_controllers += [
@@ -104,12 +104,6 @@ def generate_launch_description():
                 output="screen",
             )
         ]
-    
-    # left_arm_controller_spawner = Node(
-    #     package="controller_manager",
-    #     executable="spawner",
-    #     arguments=["left_arm_controller", "--controller-manager", "/controller_manager"],
-    # )
 
 
     return LaunchDescription(

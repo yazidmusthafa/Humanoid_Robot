@@ -30,6 +30,7 @@
        We don't include them by default to prevent installing gazebo and all its dependencies. -->
   <!-- <exec_depend>joint_trajectory_controller</exec_depend> -->
   <!-- <exec_depend>gazebo_ros_control</exec_depend> -->
+  <exec_depend>gazebo_ros</exec_depend>
   <exec_depend>controller_manager</exec_depend>
   <exec_depend>humanoid_double_arm</exec_depend>
   <exec_depend>moveit_configs_utils</exec_depend>
@@ -44,6 +45,7 @@
   <exec_depend>tf2_ros</exec_depend>
   <exec_depend>warehouse_ros_mongo</exec_depend>
 
+  <depend>rclcpp</depend> 
 
   <export>
       <build_type>ament_cmake</build_type>
