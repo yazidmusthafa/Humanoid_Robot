@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: humanoid_double_arm
+    relative_path: urdf/humanoid_double_arm.urdf
+  srdf:
+    relative_path: config/humanoid_double_arm.srdf
+  package_settings:
+    author_name: yazidmusthafa
+    author_email: yazidmusthafa@gmail.com
+    generated_timestamp: 1715264915

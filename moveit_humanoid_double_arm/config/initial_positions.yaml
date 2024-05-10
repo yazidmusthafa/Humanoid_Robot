@@ -1,0 +1,21 @@
+# Default initial positions for humanoid_double_arm's ros2_control fake system
+
+initial_positions:
+  face: 0
+  frp_body: 0
+  lj1: 0
+  lj2: 0
+  lj3: 0
+  lj4: 0
+  lj5: 0
+  lj6: 0
+  lj7: 0
+  lj8: 0
+  rj1: 0
+  rj2: 0
+  rj3: 0
+  rj4: 0
+  rj5: 0
+  rj6: 0
+  rj7: 0
+  rj8: 0
