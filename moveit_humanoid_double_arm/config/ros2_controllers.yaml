@@ -19,10 +19,6 @@ controller_manager:
       type: joint_trajectory_controller/JointTrajectoryController
 
 
-    # robot_controller:
-    #   type: joint_trajectory_controller/JointTrajectoryController
-
-
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
 
@@ -84,31 +80,3 @@ body_controller:
       - position
       - velocity
     allow_nonzero_velocity_at_trajectory_end: true
-# robot_controller:
-#   ros__parameters:
-#     joints:
-#       - frp_body
-#       - face
-#       - lj1
-#       - lj2
-#       - lj3
-#       - lj4
-#       - lj5
-#       - lj6
-#       - lj7
-#       - lj8
-#       - rj1
-#       - rj2
-#       - rj3
-#       - rj4
-#       - rj5
-#       - rj6
-#       - rj7
-#       - rj8
-#     command_interfaces:
-#       - position
-#       - velocity
-#     state_interfaces:
-#       - position
-#       - velocity
-#     allow_nonzero_velocity_at_trajectory_end: true
