@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--This does not replace URDF, and is not an extension of URDF.
+    This is a format for representing semantic information about the robot structure.
+    A URDF file must exist for this robot as well, where the joints and the links that are referenced are defined
+-->
+<robot name="humanoid_double_arm">
+    <!--GROUPS: Representation of a set of joints and links. This can be useful for specifying DOF to plan for, defining arms, end effectors, etc-->
+    <!--LINKS: When a link is specified, the parent joint of that link (if it exists) is automatically included-->
+    <!--JOINTS: When a joint is specified, the child link of that joint (which will always exist) is automatically included-->
+    <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
+    <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
+    <group name="left_arm">
+        <joint name="lj1"/>
+        <joint name="lj2"/>
+        <joint name="lj3"/>
+        <joint name="lj4"/>
+        <joint name="lj5"/>
+        <joint name="lj6"/>
+        <joint name="lj7"/>
+        <joint name="lj8"/>
+    </group>
+    <group name="right_arm">
+        <joint name="rj1"/>
+        <joint name="rj2"/>
+        <joint name="rj3"/>
+        <joint name="rj4"/>
+        <joint name="rj5"/>
+        <joint name="rj6"/>
+        <joint name="rj7"/>
+        <joint name="rj8"/>
+    </group>
+    <group name="head">
+        <joint name="face"/>
+    </group>
+    <group name="body">
+        <joint name="frp_body"/>
+    </group>
+    <!--GROUP STATES: Purpose: Define a named state for a particular group, in terms of joint values. This is useful to define states like 'folded arms'-->
+    <group_state name="extend" group="left_arm">
+        <joint name="lj1" value="0"/>
+        <joint name="lj2" value="0"/>
+        <joint name="lj3" value="0"/>
+        <joint name="lj4" value="0"/>
+        <joint name="lj5" value="0"/>
+        <joint name="lj6" value="0"/>
+        <joint name="lj7" value="0"/>
+        <joint name="lj8" value="0"/>
+    </group_state>
+    <group_state name="extend" group="right_arm">
+        <joint name="rj1" value="0"/>
+        <joint name="rj2" value="0"/>
+        <joint name="rj3" value="0"/>
+        <joint name="rj4" value="0"/>
+        <joint name="rj5" value="0"/>
+        <joint name="rj6" value="0"/>
+        <joint name="rj7" value="0"/>
+        <joint name="rj8" value="0"/>
+    </group_state>
+    <group_state name="ready" group="left_arm">
+        <joint name="lj1" value="-0.3992"/>
+        <joint name="lj2" value="1.0935"/>
+        <joint name="lj3" value="-1.753"/>
+        <joint name="lj4" value="1.753"/>
+        <joint name="lj5" value="-0.6075"/>
+        <joint name="lj6" value="0"/>
+        <joint name="lj7" value="0"/>
+        <joint name="lj8" value="0"/>
+    </group_state>
+    <group_state name="ready" group="right_arm">
+        <joint name="rj1" value="0.3992"/>
+        <joint name="rj2" value="-1.0935"/>
+        <joint name="rj3" value="1.5524"/>
+        <joint name="rj4" value="1.753"/>
+        <joint name="rj5" value="0.6075"/>
+        <joint name="rj6" value="0"/>
+        <joint name="rj7" value="0.2256"/>
+        <joint name="rj8" value="0"/>
+    </group_state>
+    <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
+    <virtual_joint name="world_joint" type="fixed" parent_frame="world" child_link="pole_base"/>
+    <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <disable_collisions link1="body_frp" link2="face_frp" reason="Adjacent"/>
+    <disable_collisions link1="body_frp" link2="lj1_link" reason="Adjacent"/>
+    <disable_collisions link1="body_frp" link2="pole_base" reason="Adjacent"/>
+    <disable_collisions link1="body_frp" link2="rj1_link" reason="Adjacent"/>
+    <disable_collisions link1="face_frp" link2="lj1_link" reason="Never"/>
+    <disable_collisions link1="face_frp" link2="lj2_link" reason="Never"/>
+    <disable_collisions link1="face_frp" link2="pole_base" reason="Never"/>
+    <disable_collisions link1="face_frp" link2="rj1_link" reason="Never"/>
+    <disable_collisions link1="face_frp" link2="rj2_Link" reason="Never"/>
+    <disable_collisions link1="lj1_link" link2="lj2_link" reason="Adjacent"/>
+    <disable_collisions link1="lj1_link" link2="lj4_link" reason="Never"/>
+    <disable_collisions link1="lj1_link" link2="pole_base" reason="Never"/>
+    <disable_collisions link1="lj1_link" link2="rj1_link" reason="Never"/>
+    <disable_collisions link1="lj1_link" link2="rj2_Link" reason="Never"/>
+    <disable_collisions link1="lj1_link" link2="rj3_Link" reason="Never"/>
+    <disable_collisions link1="lj1_link" link2="rj4_Link" reason="Never"/>
+    <disable_collisions link1="lj2_link" link2="lj3_link" reason="Adjacent"/>
+    <disable_collisions link1="lj2_link" link2="lj4_link" reason="Never"/>
+    <disable_collisions link1="lj2_link" link2="pole_base" reason="Never"/>
+    <disable_collisions link1="lj2_link" link2="rj1_link" reason="Never"/>
+    <disable_collisions link1="lj2_link" link2="rj2_Link" reason="Never"/>
+    <disable_collisions link1="lj2_link" link2="rj3_Link" reason="Never"/>
+    <disable_collisions link1="lj2_link" link2="rj4_Link" reason="Never"/>
+    <disable_collisions link1="lj3_link" link2="lj4_link" reason="Adjacent"/>
+    <disable_collisions link1="lj3_link" link2="lj6_link" reason="Never"/>
+    <disable_collisions link1="lj3_link" link2="pole_base" reason="Never"/>
+    <disable_collisions link1="lj3_link" link2="rj1_link" reason="Never"/>
+    <disable_collisions link1="lj3_link" link2="rj2_Link" reason="Never"/>
+    <disable_collisions link1="lj4_link" link2="lj5_link" reason="Adjacent"/>
+    <disable_collisions link1="lj4_link" link2="lj6_link" reason="Never"/>
+    <disable_collisions link1="lj4_link" link2="lj7_link" reason="Never"/>
+    <disable_collisions link1="lj4_link" link2="pole_base" reason="Never"/>
+    <disable_collisions link1="lj4_link" link2="rj1_link" reason="Never"/>
+    <disable_collisions link1="lj4_link" link2="rj2_Link" reason="Never"/>
+    <disable_collisions link1="lj5_link" link2="lj6_link" reason="Adjacent"/>
+    <disable_collisions link1="lj5_link" link2="pole_base" reason="Never"/>
+    <disable_collisions link1="lj6_link" link2="lj7_link" reason="Adjacent"/>
+    <disable_collisions link1="lj6_link" link2="lj8_link" reason="Never"/>
+    <disable_collisions link1="lj6_link" link2="pole_base" reason="Never"/>
+    <disable_collisions link1="lj7_link" link2="lj8_link" reason="Adjacent"/>
+    <disable_collisions link1="lj7_link" link2="pole_base" reason="Never"/>
+    <disable_collisions link1="pole_base" link2="rj1_link" reason="Never"/>
+    <disable_collisions link1="pole_base" link2="rj2_Link" reason="Never"/>
+    <disable_collisions link1="pole_base" link2="rj3_Link" reason="Never"/>
+    <disable_collisions link1="pole_base" link2="rj4_Link" reason="Never"/>
+    <disable_collisions link1="pole_base" link2="rj5_Link" reason="Never"/>
+    <disable_collisions link1="pole_base" link2="rj6_Link" reason="Never"/>
+    <disable_collisions link1="pole_base" link2="rj7_Link" reason="Never"/>
+    <disable_collisions link1="rj1_link" link2="rj2_Link" reason="Adjacent"/>
+    <disable_collisions link1="rj1_link" link2="rj4_Link" reason="Never"/>
+    <disable_collisions link1="rj2_Link" link2="rj3_Link" reason="Adjacent"/>
+    <disable_collisions link1="rj2_Link" link2="rj4_Link" reason="Never"/>
+    <disable_collisions link1="rj3_Link" link2="rj4_Link" reason="Adjacent"/>
+    <disable_collisions link1="rj4_Link" link2="rj5_Link" reason="Adjacent"/>
+    <disable_collisions link1="rj4_Link" link2="rj6_Link" reason="Never"/>
+    <disable_collisions link1="rj4_Link" link2="rj7_Link" reason="Never"/>
+    <disable_collisions link1="rj5_Link" link2="rj6_Link" reason="Adjacent"/>
+    <disable_collisions link1="rj6_Link" link2="rj7_Link" reason="Adjacent"/>
+    <disable_collisions link1="rj6_Link" link2="rj8_Link" reason="Never"/>
+    <disable_collisions link1="rj7_Link" link2="rj8_Link" reason="Adjacent"/>
+</robot>

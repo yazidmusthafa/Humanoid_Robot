@@ -45,7 +45,8 @@
   <exec_depend>tf2_ros</exec_depend>
   <exec_depend>warehouse_ros_mongo</exec_depend>
 
-  <depend>rclcpp</depend> 
+  <depend>rclcpp</depend>                           <!--added-->
+  <depend>moveit_visual_tools</depend>
 
   <export>
       <build_type>ament_cmake</build_type>

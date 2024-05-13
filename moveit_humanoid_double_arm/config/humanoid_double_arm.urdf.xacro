@@ -13,6 +13,8 @@
 
     <xacro:humanoid_double_arm_ros2_control name="GazeboSystem" initial_positions_file="$(arg initial_positions_file)"/>
 
+  <link name="world"/>
+  
   <link
     name="pole_base">
     <inertial>
@@ -53,6 +55,13 @@
       </geometry>
     </collision>
   </link>
+
+  <joint name="world_joint" type="fixed">
+      <parent link="world"/>
+      <child link="pole_base"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint> 
+
   <link
     name="body_frp">
     <inertial>

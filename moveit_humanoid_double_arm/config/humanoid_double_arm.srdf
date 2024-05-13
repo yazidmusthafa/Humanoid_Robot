@@ -85,6 +85,9 @@
     <group_state name="left" group="head">
         <joint name="face" value="-0.9199"/>
     </group_state>
+    <group_state name="right" group="head">
+        <joint name="face" value="0.9199"/>
+    </group_state>
     <group_state name="ready" group="robot">
         <joint name="face" value="0"/>
         <joint name="frp_body" value="0"/>
@@ -103,6 +106,26 @@
         <joint name="rj5" value="0.6075"/>
         <joint name="rj6" value="0"/>
         <joint name="rj7" value="0.2256"/>
+        <joint name="rj8" value="0"/>
+    </group_state>
+    <group_state name="extend" group="robot">
+        <joint name="face" value="0"/>
+        <joint name="frp_body" value="0"/>
+        <joint name="lj1" value="0"/>
+        <joint name="lj2" value="0"/>
+        <joint name="lj3" value="0"/>
+        <joint name="lj4" value="0"/>
+        <joint name="lj5" value="0"/>
+        <joint name="lj6" value="0"/>
+        <joint name="lj7" value="0"/>
+        <joint name="lj8" value="0"/>
+        <joint name="rj1" value="0"/>
+        <joint name="rj2" value="0"/>
+        <joint name="rj3" value="0"/>
+        <joint name="rj4" value="0"/>
+        <joint name="rj5" value="0"/>
+        <joint name="rj6" value="0"/>
+        <joint name="rj7" value="0"/>
         <joint name="rj8" value="0"/>
     </group_state>
     <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
