@@ -7,7 +7,7 @@ find_package(rclcpp REQUIRED)
 ament_package()
 
 install(
-  DIRECTORY launch models meshes
+  DIRECTORY launch models meshes config
   DESTINATION share/${PROJECT_NAME}
   PATTERN "setup_assistant.launch" EXCLUDE)
 install(DIRECTORY config DESTINATION share/${PROJECT_NAME})

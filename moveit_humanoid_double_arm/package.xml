@@ -49,5 +49,6 @@
 
   <export>
       <build_type>ament_cmake</build_type>
+      <gazebo_ros gazebo_model_path = "/home/yazid_musthafa/humanoid_ws/install/moveit_humanoid_double_arm/share"/>
   </export>
 </package>

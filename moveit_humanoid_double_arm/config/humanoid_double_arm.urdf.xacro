@@ -1,17 +1,17 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="humanoid_double_arm">
-    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+    <xacro:arg name="initial_positions_file" default="$(find moveit_humanoid_double_arm)/config/initial_positions.yaml" />
 
     <!-- Import humanoid_double_arm urdf file -->
     <!-- <xacro:include filename="$(find moveit_humanoid_double_arm)/urdf/humanoid_double_arm.urdf" /> -->
 
     <!-- Include Gazebo Parameters -->
-    <xacro:include filename="$(find robotic_arm_v3)/config/robotic_arm_gazebo.xacro" />
+    <xacro:include filename="$(find moveit_humanoid_double_arm)/config/robotic_arm_gazebo.xacro" />
 
     <!-- Import control_xacro -->
-    <xacro:include filename="humanoid_double_arm.ros2_control.xacro" />
+    <xacro:include filename="$(find moveit_humanoid_double_arm)/config/humanoid_double_arm.ros2_control.xacro" />
 
-    <xacro:humanoid_double_arm_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+    <xacro:humanoid_double_arm_ros2_control name="GazeboSystem" initial_positions_file="$(arg initial_positions_file)"/>
 
   <link
     name="pole_base">
