@@ -154,7 +154,7 @@ def generate_launch_description():
         robot_state_publisher,
         run_move_group_node,
         robot_state_publisher_node,
-        ros2_control_node,
+        # ros2_control_node,
         spawn_robot,
     ]
     + load_controllers

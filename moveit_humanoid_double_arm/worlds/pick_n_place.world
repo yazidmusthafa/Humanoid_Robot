@@ -481,10 +481,10 @@
       <pose>0.04861 -1.00646 0 0 -0 0</pose>
     </model>
     <state world_name='default'>
-      <sim_time>713 366000000</sim_time>
-      <real_time>1027 299971939</real_time>
-      <wall_time>1715587660 677744004</wall_time>
-      <iterations>713366</iterations>
+      <sim_time>865 727000000</sim_time>
+      <real_time>157 86524184</real_time>
+      <wall_time>1715661787 79465955</wall_time>
+      <iterations>152361</iterations>
       <model name='ground_plane'>
         <pose>0 0 0 0 -0 0</pose>
         <scale>1 1 1</scale>
@@ -496,13 +496,13 @@
         </link>
       </model>
       <model name='package_box'>
-        <pose>0.187855 1.059 1.33695 0 -0 1e-06</pose>
-        <scale>0.907322 1 0.865733</scale>
+        <pose>-0.008326 1.059 1.24203 8e-06 8e-06 1e-06</pose>
+        <scale>0.907322 1 0.705197</scale>
         <link name='link'>
-          <pose>0.187855 1.059 1.33695 0 -0 1e-06</pose>
+          <pose>-0.008326 1.059 1.24203 8e-06 8e-06 1e-06</pose>
           <velocity>0 0 0 0 -0 0</velocity>
-          <acceleration>0 0 0 0 -0 0</acceleration>
-          <wrench>0 0 0 0 -0 0</wrench>
+          <acceleration>0 0 -9.8 0 -0 0</acceleration>
+          <wrench>0 0 -9.8 0 -0 0</wrench>
         </link>
       </model>
       <model name='table'>
@@ -551,7 +551,7 @@
         <visual name='visual'>
           <geometry>
             <box>
-              <size>0.631052 0.660679 0.64389</size>
+              <size>0.63105 0.660679 0.64389</size>
             </box>
           </geometry>
           <material>
@@ -577,7 +577,7 @@
           <pose>0 0 0 0 -0 0</pose>
           <geometry>
             <box>
-              <size>0.631052 0.660679 0.64389</size>
+              <size>0.63105 0.660679 0.64389</size>
             </box>
           </geometry>
           <surface>
@@ -633,7 +633,7 @@
     </model>
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose>4.07968 -1.73534 2.73798 -0 0.410692 2.51257</pose>
+        <pose>2.52118 -4.5779 4.35605 -0 0.466692 1.91257</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>

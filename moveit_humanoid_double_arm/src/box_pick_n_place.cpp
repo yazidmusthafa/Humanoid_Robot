@@ -52,15 +52,15 @@ int main(int argc, char** argv)
   shape_msgs::msg::SolidPrimitive primitive;
   primitive.type = primitive.BOX;
   primitive.dimensions.resize(3);
-  primitive.dimensions[primitive.BOX_X] = 0.1;
-  primitive.dimensions[primitive.BOX_Y] = 0.2;
-  primitive.dimensions[primitive.BOX_Z] = 1.5;
+  primitive.dimensions[primitive.BOX_X] = 0.5725;
+  primitive.dimensions[primitive.BOX_Y] = 0.6606;
+  primitive.dimensions[primitive.BOX_Z] = 0.4540;
 
   geometry_msgs::msg::Pose box_pose;
-  box_pose.orientation.w = 1.0;
-  box_pose.position.x = 0.48;
-  box_pose.position.y = 0.0;
-  box_pose.position.z = 0.7;
+  box_pose.orientation.w = 0.0;
+  box_pose.position.x = -0.008326;
+  box_pose.position.y = 1.059000;
+  box_pose.position.z = 1.242030;
 
   collision_object.primitives.push_back(primitive);
   collision_object.primitive_poses.push_back(box_pose);
@@ -74,33 +74,33 @@ int main(int argc, char** argv)
 
   // Cartesian Planning towards Position 1
 
-  std::vector<geometry_msgs::msg::Pose> waypoints;
-  geometry_msgs::msg::Pose target_pose1;
+  // std::vector<geometry_msgs::msg::Pose> waypoints;
+  // geometry_msgs::msg::Pose target_pose1;
 
-  target_pose1.orientation.x = 0.5;
-  target_pose1.orientation.y = -0.5;
-  target_pose1.orientation.z = -0.5;
-  target_pose1.orientation.w = 0.5;
-  target_pose1.position.x = 0.573;
-  target_pose1.position.y = 0.456;
-  target_pose1.position.z = 1.363;
-  waypoints.push_back(target_pose1); 
+  // target_pose1.orientation.x = 0.5;
+  // target_pose1.orientation.y = -0.5;
+  // target_pose1.orientation.z = -0.5;
+  // target_pose1.orientation.w = 0.5;
+  // target_pose1.position.x = 0.573;
+  // target_pose1.position.y = 0.456;
+  // target_pose1.position.z = 1.363;
+  // waypoints.push_back(target_pose1); 
 
-  target_pose1.position.z = 1.663;          // An extra point to move around the Object
-  waypoints.push_back(target_pose1); 
+  // target_pose1.position.z = 1.663;          // An extra point to move around the Object
+  // waypoints.push_back(target_pose1); 
 
-  // move_group.setPoseTarget(target_pose1);
+  // // move_group.setPoseTarget(target_pose1);
 
-  target_pose1.position.y = -0.566;      // Point 2 for linear transilation
+  // target_pose1.position.y = -0.566;      // Point 2 for linear transilation
 
-  waypoints.push_back(target_pose1); 
+  // waypoints.push_back(target_pose1); 
 
-  moveit_msgs::msg::RobotTrajectory trajectory;
-  const double jump_threshold = 0.0;
-  const double eef_step = 0.01;
-  double fraction = move_group.computeCartesianPath(waypoints, eef_step, jump_threshold, trajectory);
+  // moveit_msgs::msg::RobotTrajectory trajectory;
+  // const double jump_threshold = 0.0;
+  // const double eef_step = 0.01;
+  // double fraction = move_group.computeCartesianPath(waypoints, eef_step, jump_threshold, trajectory);
 
-  move_group.execute(trajectory);
+  // move_group.execute(trajectory);
 
   // Back to Home
   move_group.setNamedTarget("ready");
