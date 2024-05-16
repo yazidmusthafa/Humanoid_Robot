@@ -481,10 +481,10 @@
       <pose>0.04861 -1.00646 0 0 -0 0</pose>
     </model>
     <state world_name='default'>
-      <sim_time>865 727000000</sim_time>
-      <real_time>157 86524184</real_time>
-      <wall_time>1715661787 79465955</wall_time>
-      <iterations>152361</iterations>
+      <sim_time>1228 22000000</sim_time>
+      <real_time>612 959213257</real_time>
+      <wall_time>1715755642 836513792</wall_time>
+      <iterations>362295</iterations>
       <model name='ground_plane'>
         <pose>0 0 0 0 -0 0</pose>
         <scale>1 1 1</scale>
@@ -496,30 +496,30 @@
         </link>
       </model>
       <model name='package_box'>
-        <pose>-0.008326 1.059 1.24203 8e-06 8e-06 1e-06</pose>
+        <pose>-0.008329 0.810238 1.24203 -8e-06 -8e-06 1e-06</pose>
         <scale>0.907322 1 0.705197</scale>
         <link name='link'>
-          <pose>-0.008326 1.059 1.24203 8e-06 8e-06 1e-06</pose>
+          <pose>-0.008329 0.810238 1.24203 -8e-06 -8e-06 1e-06</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 -9.8 0 -0 0</acceleration>
           <wrench>0 0 -9.8 0 -0 0</wrench>
         </link>
       </model>
       <model name='table'>
-        <pose>0.161166 1.07429 0 0 -0 0</pose>
+        <pose>0.161166 0.821958 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>0.161166 1.07429 0 0 -0 0</pose>
+          <pose>0.161166 0.821958 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
       <model name='table_0'>
-        <pose>0.04861 -1.00646 0 0 -0 0</pose>
+        <pose>0.136796 -0.808478 0 0 -0 0</pose>
         <scale>1 1 1</scale>
         <link name='link'>
-          <pose>0.04861 -1.00646 0 0 -0 0</pose>
+          <pose>0.136796 -0.808478 0 0 -0 0</pose>
           <velocity>0 0 0 0 -0 0</velocity>
           <acceleration>0 0 0 0 -0 0</acceleration>
           <wrench>0 0 0 0 -0 0</wrench>
@@ -633,7 +633,7 @@
     </model>
     <gui fullscreen='0'>
       <camera name='user_camera'>
-        <pose>2.52118 -4.5779 4.35605 -0 0.466692 1.91257</pose>
+        <pose>-3.32487 -0.063177 6.10451 0 1.07469 0.033387</pose>
         <view_controller>orbit</view_controller>
         <projection_type>perspective</projection_type>
       </camera>

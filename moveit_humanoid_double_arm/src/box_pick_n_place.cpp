@@ -13,34 +13,21 @@ static const rclcpp::Logger LOGGER = rclcpp::get_logger("moveit_humanoid_double_
 
 int main(int argc, char** argv)
 {
+  // Initialize ROS and create the Node
   rclcpp::init(argc, argv);
-  rclcpp::NodeOptions node_options;
-  node_options.automatically_declare_parameters_from_overrides(true);
-  auto move_group_node = rclcpp::Node::make_shared("box_pick_n_place", node_options);
+  auto const node = std::make_shared<rclcpp::Node>(
+    "box_pick_n_place",
+    rclcpp::NodeOptions().automatically_declare_parameters_from_overrides(true)
+  );
 
-  rclcpp::executors::SingleThreadedExecutor executor;
-  executor.add_node(move_group_node);
-  std::thread([&executor]() { executor.spin(); }).detach();
+  // Create a ROS logger
+  auto const logger = rclcpp::get_logger("box_pick_n_place");
 
-  static const std::string PLANNING_GROUP = "robot";
-
-  moveit::planning_interface::MoveGroupInterface move_group(move_group_node, PLANNING_GROUP);
+  // Create the MoveIt MoveGroup Interface
+  using moveit::planning_interface::MoveGroupInterface;
+  auto move_group = MoveGroupInterface(node, "arms");
 
   moveit::planning_interface::PlanningSceneInterface planning_scene_interface;
-
-  // Raw pointers are frequently used to refer to the planning group for improved performance.
-  const moveit::core::JointModelGroup* joint_model_group =
-      move_group.getCurrentState()->getJointModelGroup(PLANNING_GROUP);
-
-  RCLCPP_INFO(LOGGER, "Planning frame: %s", move_group.getPlanningFrame().c_str());
-
-  // We can also print the name of the end-effector link for this group.
-  RCLCPP_INFO(LOGGER, "End effector link: %s", move_group.getEndEffectorLink().c_str());
-
-  // We can get a list of all the groups in the robot:
-  RCLCPP_INFO(LOGGER, "Available Planning Groups:");
-  std::copy(move_group.getJointModelGroupNames().begin(), move_group.getJointModelGroupNames().end(),
-            std::ostream_iterator<std::string>(std::cout, ", "));
 
   // Adding Collision Object
 
@@ -58,19 +45,69 @@ int main(int argc, char** argv)
 
   geometry_msgs::msg::Pose box_pose;
   box_pose.orientation.w = 0.0;
-  box_pose.position.x = -0.008326;
-  box_pose.position.y = 1.059000;
+  box_pose.position.x = -0.008329;
+  box_pose.position.y = 0.810238;
   box_pose.position.z = 1.242030;
 
   collision_object.primitives.push_back(primitive);
   collision_object.primitive_poses.push_back(box_pose);
-  collision_object.operation = collision_object.ADD;
-
-  std::vector<moveit_msgs::msg::CollisionObject> collision_objects;
-  collision_objects.push_back(collision_object);
 
   RCLCPP_INFO(LOGGER, "Add an object into the world");
-  planning_scene_interface.addCollisionObjects(collision_objects);
+  planning_scene_interface.applyCollisionObject(collision_object);
+
+  // move_group.setNamedTarget("ready");
+
+  // moveit::planning_interface::MoveGroupInterface::Plan first_plan;
+  // bool success = (move_group.plan(first_plan) == moveit::core::MoveItErrorCode::SUCCESS);
+
+  //   if (success)
+  //   {
+  //       RCLCPP_INFO(move_group_node->get_logger(), "First plan found, executing...");
+  //       move_group.execute(first_plan);
+  //   }
+  //   else
+  //   {
+  //       RCLCPP_ERROR(move_group_node->get_logger(), "Failed to find a first plan");
+  //       rclcpp::shutdown();
+  //       return 1;
+  //   }
+
+  // geometry_msgs::msg::Pose approach_pose_body;
+
+  // // Body Pose
+  // approach_pose_body.position.x = 0.0;
+  // approach_pose_body.position.y = 0.0;
+  // approach_pose_body.position.z = 1.1375000476837158;
+  // approach_pose_body.orientation.x = 1.723318199253754e-08;
+  // approach_pose_body.orientation.y = -5.301438843474671e-09;
+  // approach_pose_body.orientation.z = 0.7096568942070007;
+  // approach_pose_body.orientation.w = 0.7045474052429199;
+
+  // geometry_msgs::msg::Pose approach_pose_left;
+
+  // // Left_arm Pose
+  // approach_pose_left.position.x = -0.40617209672927856;
+  // approach_pose_left.position.y = 0.48096218705177307;
+  // approach_pose_left.position.z = 1.3797348737716675;
+  // approach_pose_left.orientation.x = -0.09707703441381454;
+  // approach_pose_left.orientation.y = -0.15084855258464813;
+  // approach_pose_left.orientation.z = 0.051565349102020264;
+  // approach_pose_left.orientation.w = 0.9824264645576477;
+
+  // geometry_msgs::msg::Pose approach_pose_right;
+
+  // // Right_arm Pose
+  // approach_pose_right.position.x = 0.3887356221675873;
+  // approach_pose_right.position.y = 0.486550897359848;
+  // approach_pose_right.position.z = 1.399084448814392;
+  // approach_pose_right.orientation.x = 0.07187844812870026;
+  // approach_pose_right.orientation.y = 0.12596195936203003;
+  // approach_pose_right.orientation.z = 0.9892449378967285;
+  // approach_pose_right.orientation.w = 0.019017986953258514;
+
+  // move_group.setPoseTarget(approach_pose_body);
+  // move_group.setPoseTarget(approach_pose_left, "left_arm");
+  // move_group.setPoseTarget(approach_pose_right, "right_arm");
 
   // Cartesian Planning towards Position 1
 
@@ -103,11 +140,34 @@ int main(int argc, char** argv)
   // move_group.execute(trajectory);
 
   // Back to Home
-  move_group.setNamedTarget("ready");
-  moveit::planning_interface::MoveGroupInterface::Plan my_plan; 
+  // move_group.setNamedTarget("ready");
 
-  bool success = (move_group.plan(my_plan) == moveit::core::MoveItErrorCode::SUCCESS);
-  move_group.execute(my_plan);
+  auto const approach_pose_body = []{
+    geometry_msgs::msg::Pose msg;
+    msg.position.x = 0.12117564678192139;
+    msg.position.y = -1.1436213254928589;
+    msg.position.z = 2.0730371475219727;
+    msg.orientation.x = 0.010237917304039001;
+    msg.orientation.y = -0.0006119062309153378;
+    msg.orientation.z = 0.03615895286202431;
+    msg.orientation.w = 0.9992934465408325;
+
+    return msg;
+  }();
+  move_group.setPoseTarget(approach_pose_body,"rj8_Link");
+
+  auto const [success, plan] = [&move_group]{
+  moveit::planning_interface::MoveGroupInterface::Plan msg;
+  auto const ok = static_cast<bool>(move_group.plan(msg));
+  return std::make_pair(ok, msg);
+}();
+
+// Execute the plan
+if(success) {
+  move_group.execute(plan);
+} else {
+  RCLCPP_ERROR(logger, "Planing failed!");
+}
 
   rclcpp::shutdown();
   return 0;

@@ -3,7 +3,8 @@ import os
 from ament_index_python.packages import get_package_share_directory
 
 from launch import LaunchDescription
-from launch.actions import ExecuteProcess, IncludeLaunchDescription
+from launch.actions import ExecuteProcess, IncludeLaunchDescription, RegisterEventHandler
+from launch.event_handlers import (OnProcessStart, OnProcessExit)
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 
 from launch_ros.actions import Node
@@ -83,16 +84,16 @@ def generate_launch_description():
     )
 
     # Publish TF
-    robot_state_publisher = Node(
-        package="robot_state_publisher",
-        executable="robot_state_publisher",
-        name="robot_state_publisher",
-        output="both",
-        parameters=[
-            moveit_config.robot_description,
-            {'use_sim_time': True}
-        ],
-    )
+    # robot_state_publisher = Node(
+    #     package="robot_state_publisher",
+    #     executable="robot_state_publisher",
+    #     name="robot_state_publisher",
+    #     output="both",
+    #     parameters=[
+    #         moveit_config.robot_description,
+    #         {'use_sim_time': True}
+    #     ],
+    # )
 
     package_path = os.path.join(
         get_package_share_directory('moveit_humanoid_double_arm'))
@@ -125,20 +126,36 @@ def generate_launch_description():
         output="both",
     )
 
-    load_controllers = []
-    for controller in [
-        "left_arm_controller",
-        "right_arm_controller",
-        "head_controller",
-        "body_controller",
-        "joint_state_broadcaster",
-    ]:
-        load_controllers += [
-            ExecuteProcess(
-        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active', format(controller)],
+    # "left_arm_controller",
+    # "right_arm_controller",
+    # "head_controller",
+    # "body_controller",
+    # "joint_state_broadcaster"
+
+    load_joint_state_controller = ExecuteProcess(
+        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active', 'joint_state_broadcaster'],
         output='screen'
     )
-        ]
+
+    load_right_arm_controller = ExecuteProcess(
+        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active', 'right_arm_controller'],
+        output='screen'
+    )
+
+    load_left_arm_controller = ExecuteProcess(
+        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active', 'left_arm_controller'],
+        output='screen'
+    )
+
+    load_head_controller = ExecuteProcess(
+        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active', 'head_controller'],
+        output='screen'
+    )
+
+    load_body_controller = ExecuteProcess(
+        cmd=['ros2', 'control', 'load_controller', '--set-state', 'active', 'body_controller'],
+        output='screen'
+    )
 
     spawn_robot = Node(package='gazebo_ros', executable='spawn_entity.py',
                         arguments=['-entity', 'humanoid_double_arm',
@@ -148,14 +165,43 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        RegisterEventHandler(
+            event_handler=OnProcessExit(
+                target_action=spawn_robot,
+                on_exit=[load_joint_state_controller],
+            )
+        ),
+        RegisterEventHandler(
+            event_handler=OnProcessExit(
+                target_action=load_joint_state_controller,
+                on_exit=[load_right_arm_controller],
+            )
+        ),
+        RegisterEventHandler(
+            event_handler=OnProcessExit(
+                target_action=load_right_arm_controller,
+                on_exit=[load_left_arm_controller],
+            )
+        ),
+        RegisterEventHandler(
+            event_handler=OnProcessExit(
+                target_action=load_left_arm_controller,
+                on_exit=[load_body_controller],
+            )
+        ),
+        RegisterEventHandler(
+            event_handler=OnProcessExit(
+                target_action=load_body_controller,
+                on_exit=[load_head_controller],
+            )
+        ),
         gazebo,
         rviz_node,
         static_tf,
-        robot_state_publisher,
+        # robot_state_publisher,
         run_move_group_node,
         robot_state_publisher_node,
         # ros2_control_node,
         spawn_robot,
     ]
-    + load_controllers
 )
