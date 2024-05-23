@@ -10,10 +10,10 @@
     <!--CHAINS: When a chain is specified, all the links along the chain (including endpoints) are included in the group. Additionally, all the joints that are parents to included links are also included. This means that joints along the chain and the parent joint of the base link are included in the group-->
     <!--SUBGROUPS: Groups can also be formed by referencing to already defined group names-->
     <group name="left_arm">
-        <chain base_link="pole_base" tip_link="lj8_link"/>
+        <chain base_link="body_frp" tip_link="lj8_link"/>
     </group>
     <group name="right_arm">
-        <chain base_link="pole_base" tip_link="rj8_Link"/>
+        <chain base_link="body_frp" tip_link="rj8_Link"/>
     </group>
     <group name="head">
         <joint name="face"/>
@@ -122,8 +122,8 @@
         <joint name="rj7" value="0"/>
         <joint name="rj8" value="0"/>
     </group_state>
-    <end_effector name="right_eef" parent_link="rj8_Link" group="arms" />
-    <end_effector name="left_eef" parent_link="lj8_link" group="arms" />
+    <!-- <end_effector name="right_eef" parent_link="rj8_Link" group="arms" />
+    <end_effector name="left_eef" parent_link="lj8_link" group="arms" /> -->
     <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
     <virtual_joint name="world_joint" type="fixed" parent_frame="world" child_link="pole_base"/>
     <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->

@@ -1,0 +1,78 @@
+[move_group-5] [INFO] [1716376441.016562889] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-5] [INFO] [1716376441.016893376] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-5] [INFO] [1716376441.017113864] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-5] [INFO] [1716376441.017235318] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-5] [INFO] [1716376441.017297127] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-5] [WARN] [1716376441.017313749] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-5] [INFO] [1716376441.017421514] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-5] [INFO] [1716376441.017469216] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-5] [INFO] [1716376441.018228108] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'robot' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-5] [INFO] [1716376441.018347257] [move_group]: Calling Planner 'OMPL'
+[move_group-5] [INFO] [1716376441.112352003] [move_group.moveit.moveit.core.kinematic_constraints]: Position constraint satisfied on link 'lj8_link'. Desired: 0.176489, 0.695563, 1.610519, current: 0.176511, 0.695604, 1.610461
+[move_group-5] [INFO] [1716376441.112426803] [move_group.moveit.moveit.core.kinematic_constraints]: Differences -2.14764e-05 -4.07723e-05 5.85299e-05
+[move_group-5] [INFO] [1716376441.112436930] [move_group.moveit.moveit.core.kinematic_constraints]: Orientation constraint satisfied for link 'lj8_link'. Quaternion desired: -0.142807 -0.057598 -0.567574 0.808794, quaternion actual: -0.142716 -0.058149 -0.567294 0.808968, error: x=0.000854, y=0.000849, z=0.000484, tolerance: x=0.001000, y=0.001000, z=0.001000
+[move_group-5] [INFO] [1716376441.112579824] [move_group.moveit.moveit.core.moveit_collision_detection_fcl]: Found a contact between 'lj1_link' (type 'Robot link') and 'lj3_link' (type 'Robot link'), which constitutes a collision. Contact information is not stored.
+[move_group-5] [INFO] [1716376441.112589812] [move_group.moveit.moveit.core.moveit_collision_detection_fcl]: Collision checking is considered complete (collision was found and 0 contacts are stored)
+[move_group-5] [ERROR] [1716376441.250672268] [move_group.moveit.moveit.planners.ompl.planner_manager]: ./src/ompl/geometric/planners/rrt/src/RRTConnect.cpp:252 - robot/robot: Unable to sample any valid states for goal tree
+[move_group-5] [WARN] [1716376441.250807690] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Timed out: 0.2s ≥ 30.0s
+[move_group-5] [ERROR] [1716376441.250844776] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Unable to solve the planning problem
+[move_group-5] [ERROR] [1716376441.251031670] [move_group]: Planner 'OMPL' failed with error code TIMED_OUT
+[move_group-5] [ERROR] [1716376441.251088521] [move_group.moveit.moveit.ros.move_group.move_action]: Generating a plan with planning pipeline failed.
+[move_group-5] [INFO] [1716376441.251141181] [move_group.moveit.moveit.ros.move_group.move_action]: FAILURE
+
+
+
+
+
+[move_group-5] [INFO] [1716376451.376315467] [move_group.moveit.moveit.ros.move_group.move_action]: MoveGroupMoveAction: Received request
+[move_group-5] [INFO] [1716376451.376750507] [move_group.moveit.moveit.ros.move_group.move_action]: executing..
+[move_group-5] [INFO] [1716376451.377014995] [move_group.moveit.moveit.ros.move_group.move_action]: Planning request received for MoveGroup action. Forwarding to planning pipeline.
+[move_group-5] [INFO] [1716376451.377148671] [move_group]: Calling PlanningRequestAdapter 'ResolveConstraintFrames'
+[move_group-5] [INFO] [1716376451.377204474] [move_group]: Calling PlanningRequestAdapter 'ValidateWorkspaceBounds'
+[move_group-5] [WARN] [1716376451.377219630] [move_group.moveit.moveit.ros.validate_workspace_bounds]: It looks like the planning volume was not specified. Using default values.
+[move_group-5] [INFO] [1716376451.377240163] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateBounds'
+[move_group-5] [INFO] [1716376451.377283045] [move_group]: Calling PlanningRequestAdapter 'CheckStartStateCollision'
+[move_group-5] [INFO] [1716376451.378096345] [move_group.moveit.moveit.planners.ompl.model_based_planning_context]: Planner configuration 'robot' will use planner 'geometric::RRTConnect'. Additional configuration parameters will be set when the planner is constructed.
+[move_group-5] [INFO] [1716376451.378204179] [move_group]: Calling Planner 'OMPL'
+[move_group-5] [INFO] [1716376451.494387225] [move_group]: Calling PlanningResponseAdapter 'AddTimeOptimalParameterization'
+[move_group-5] [INFO] [1716376451.497488168] [move_group]: Calling PlanningResponseAdapter 'ValidateSolution'
+[move_group-5] [INFO] [1716376451.506277805] [move_group]: Calling PlanningResponseAdapter 'DisplayMotionPath'
+[move_group-5] [WARN] [1716376451.506781009] [move_group.moveit.moveit.ros.planning_pipeline]: The planner plugin did not fill out the 'planner_id' field of the MotionPlanResponse. Setting it to the planner ID name of the MotionPlanRequest assuming that the planner plugin does warn you if it does not use the requested planner.
+[move_group-5] [INFO] [1716376451.507008552] [move_group.moveit.moveit.ros.move_group.move_action]: Motion plan was computed successfully.
+[move_group-5] [INFO] [1716376451.510130307] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution request received
+[move_group-5] [INFO] [1716376451.510289685] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 4 controllers in list
+[move_group-5] [INFO] [1716376451.510367697] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 4 controllers in list
+[move_group-5] [INFO] [1716376451.510571074] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Validating trajectory with allowed_start_tolerance 0.01
+[move_group-5] [INFO] [1716376451.510858191] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Starting trajectory execution ...
+[move_group-5] [INFO] [1716376451.510956806] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 4 controllers in list
+[move_group-5] [INFO] [1716376451.510991657] [move_group.moveit.moveit.plugins.simple_controller_manager]: Returned 4 controllers in list
+[move_group-5] [INFO] [1716376451.511210329] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to body_controller
+[gzserver-1] [INFO] [1716376451.511736023] [body_controller]: Received new action goal
+[gzserver-1] [INFO] [1716376451.511834080] [body_controller]: Accepted new action goal
+[move_group-5] [INFO] [1716376451.512217368] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: body_controller started execution
+[move_group-5] [INFO] [1716376451.512276802] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[move_group-5] [INFO] [1716376451.512371088] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to head_controller
+[gzserver-1] [INFO] [1716376451.512711633] [head_controller]: Received new action goal
+[gzserver-1] [INFO] [1716376451.512783010] [head_controller]: Accepted new action goal
+[move_group-5] [INFO] [1716376451.512937778] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: head_controller started execution
+[move_group-5] [INFO] [1716376451.512962991] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[move_group-5] [INFO] [1716376451.513030737] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to left_arm_controller
+[gzserver-1] [INFO] [1716376451.513279510] [left_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1716376451.513321345] [left_arm_controller]: Accepted new action goal
+[move_group-5] [INFO] [1716376451.513518716] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: left_arm_controller started execution
+[move_group-5] [INFO] [1716376451.513542392] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[move_group-5] [INFO] [1716376451.513591351] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: sending trajectory to right_arm_controller
+[gzserver-1] [INFO] [1716376451.513794798] [right_arm_controller]: Received new action goal
+[gzserver-1] [INFO] [1716376451.513832302] [right_arm_controller]: Accepted new action goal
+[move_group-5] [INFO] [1716376451.514016194] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: right_arm_controller started execution
+[move_group-5] [INFO] [1716376451.514035330] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Goal request accepted!
+[gzserver-1] [INFO] [1716376464.352172849] [right_arm_controller]: Goal reached, success!
+[gzserver-1] [INFO] [1716376464.352317281] [left_arm_controller]: Goal reached, success!
+[gzserver-1] [INFO] [1716376464.352347312] [body_controller]: Goal reached, success!
+[gzserver-1] [INFO] [1716376464.352374131] [head_controller]: Goal reached, success!
+[move_group-5] [INFO] [1716376464.362485728] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'body_controller' successfully finished
+[move_group-5] [INFO] [1716376464.363215917] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'head_controller' successfully finished
+[move_group-5] [INFO] [1716376464.363725408] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'left_arm_controller' successfully finished
+[move_group-5] [INFO] [1716376464.364188944] [moveit.simple_controller_manager.follow_joint_trajectory_controller_handle]: Controller 'right_arm_controller' successfully finished
+[move_group-5] [INFO] [1716376464.364348391] [move_group.moveit.moveit.ros.trajectory_execution_manager]: Completed trajectory execution with status SUCCEEDED ...
+[move_group-5] [INFO] [1716376464.364560498] [move_group.moveit.moveit.ros.move_group.clear_octomap_service]: Execution completed: SUCCEEDED

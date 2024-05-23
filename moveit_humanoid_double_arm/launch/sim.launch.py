@@ -31,10 +31,11 @@ def generate_launch_description():
         MoveItConfigsBuilder("humanoid_double_arm", package_name="moveit_humanoid_double_arm")
         .robot_description(file_path="config/humanoid_double_arm.urdf.xacro")
         .trajectory_execution(file_path="config/moveit_controllers.yaml")
-        .robot_description_kinematics(file_path="config/kinematics.yaml")
-        .planning_scene_monitor(
-            publish_robot_description=True, publish_robot_description_semantic=True
-        )
+        .robot_description_semantic(file_path="config/humanoid_double_arm.srdf")
+        # .robot_description_kinematics(file_path="config/kinematics.yaml")
+        # .planning_scene_monitor(
+        #     publish_robot_description=True, publish_robot_description_semantic=True
+        # )
         .planning_pipelines(pipelines=["ompl"])
         .to_moveit_configs()
     )
@@ -115,6 +116,7 @@ def generate_launch_description():
         "config",
         "ros2_controllers.yaml",
     )
+    
 
     ros2_control_node = Node(
         package="controller_manager",
@@ -198,10 +200,10 @@ def generate_launch_description():
         gazebo,
         rviz_node,
         static_tf,
-        # robot_state_publisher,
+        # robot_state_publisher,####
         run_move_group_node,
         robot_state_publisher_node,
-        # ros2_control_node,
+        # ros2_control_node,####
         spawn_robot,
     ]
 )
