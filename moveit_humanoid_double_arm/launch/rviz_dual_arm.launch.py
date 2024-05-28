@@ -56,7 +56,9 @@ def generate_launch_description():
         executable="robot_state_publisher",
         name="robot_state_publisher",
         output="both",
-        parameters=[moveit_config.robot_description],
+        parameters=[moveit_config.robot_description,
+                    {"use_sim_time": True}],
+        
     )
 
     # ros2_control using FakeSystem as hardware

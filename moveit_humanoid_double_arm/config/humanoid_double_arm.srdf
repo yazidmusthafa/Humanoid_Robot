@@ -102,6 +102,26 @@
         <joint name="rj7" value="0.2256"/>
         <joint name="rj8" value="0"/>
     </group_state>
+    <group_state name="ready_1" group="robot">
+        <joint name="face" value="0"/>
+        <joint name="frp_body" value="0"/>
+        <joint name="lj1" value="0.594"/>
+        <joint name="lj2" value="1.409"/>
+        <joint name="lj3" value="-1.613"/>
+        <joint name="lj4" value="1.921"/>
+        <joint name="lj5" value="0"/>
+        <joint name="lj6" value="0"/>
+        <joint name="lj7" value="0"/>
+        <joint name="lj8" value="0"/>
+        <joint name="rj1" value="-0.594"/>
+        <joint name="rj2" value="-1.409"/>
+        <joint name="rj3" value="1.443"/>
+        <joint name="rj4" value="1.921"/>
+        <joint name="rj5" value="0"/>
+        <joint name="rj6" value="0"/>
+        <joint name="rj7" value="0"/>
+        <joint name="rj8" value="0"/>
+    </group_state>
     <group_state name="extend" group="robot">
         <joint name="face" value="0"/>
         <joint name="frp_body" value="0"/>

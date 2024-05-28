@@ -18,7 +18,7 @@ def generate_launch_description():
     world_file_path = os.path.join(
         get_package_share_directory('moveit_humanoid_double_arm'),
         'worlds',
-        'pick_n_place.world'
+        'pick_n_place_without_box.world'
     )
 
     gazebo = IncludeLaunchDescription(
